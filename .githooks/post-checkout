@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fill the agent fleet submodule in a new worktree (git worktree add leaves it empty).
+git submodule update --init .claude/agents >/dev/null 2>&1 || true
