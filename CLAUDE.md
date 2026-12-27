@@ -2,22 +2,34 @@
 
 ## The project
 
-An overview of the owner's software projects (see `README.md`). Only the framework exists
-for now. Build nothing more until the owner asks for it.
+Observatory shows the owner's software projects and whether they are healthy. Its role is in
+[`ROLE.md`](ROLE.md), which every project of the owner's Constellate has. Nothing is built yet.
+Build nothing until the owner asks for it.
+
+## Nothing private in here
+
+This repository is public. No personal data, names, private links or addresses of servers go into
+a file, a commit or a pull request.
 
 ## How the owner works
 
-- Ask before major decisions, and give a recommendation: a question with no leaning hands the
-  work back. Ask at most three questions at a time. Keep messages short, because the owner
-  follows several sessions.
-- They prefer diagrams and tables to paragraphs. Documents follow the guideline in
-  `.claude/agents/documentation/documentation.md`: layered views, one self-contained HTML
-  file, and readable at 400, 720 and 1280 px.
+- Ask before major decisions, and give a recommendation. Ask at most three questions at a time.
+  Keep messages short, because the owner follows several sessions.
+- They prefer diagrams and tables to paragraphs.
 - One feature branch per task, ending in a draft pull request. Never commit to `main`.
-- The owner is on a budget. Do the reading and writing yourself, use at most one helper
-  agent, and run no workflows.
-- Write the owner's decisions as theirs, paraphrased and dated. Mark what a session worked
-  out as the session's.
+- The owner is on a budget. Do the reading and writing yourself, use at most one helper agent, and
+  run no workflows.
+- Write the owner's decisions as theirs, paraphrased and dated. Mark what a session worked out as
+  the session's.
+- A repository holds a self-contained piece of code, not a collection of documents (the owner,
+  2026-12-27). Documents here are only those about this program.
+
+## The shared design
+
+What all projects share is in Constellate's
+[`docs/design/`](https://github.com/Atomtomate/constellate/blob/main/docs/design/README.md). At the
+start, compare the "Follows" line of `ROLE.md` with its
+[list of changes](https://github.com/Atomtomate/constellate/blob/main/docs/design/changes.md).
 
 ## The agent fleet
 
@@ -26,22 +38,3 @@ for now. Build nothing more until the owner asks for it.
 Without `.claude/agents/pr-review.md` there is no review, so fill the submodule first
 (`git submodule update --init .claude/agents`). A change to the agents goes to the agents'
 coordinator, never into this repository.
-
-## Taking in material
-
-Material from sessions, artifacts and pull requests comes in only when the owner asks
-("take in X"). It is sorted into `projects/<name>/` by the rules in `projects/README.md`. Raw
-transcripts are not stored.
-
-## Staying open to becoming a service
-
-Constellate's ADR-0006 says how its parts talk: HTTP with JSON against a committed OpenAPI
-file, broadcasts in the CloudEvents envelope, a permanent address for everything, and each
-service owning its data. Nothing here should rule that out. Every record and every document
-keeps a stable id, and ids are never reused. Nothing has to be built for it yet.
-
-## Privacy
-
-This repository is private. Anything copied from it into a public repository (for example
-`Atomtomate/constellate`) must leave out people, tools named as the owner's, and private
-links.
